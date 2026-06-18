@@ -1,0 +1,14 @@
+@layer theme, base, components, utilities;
+
+@import 'tailwindcss';
+
+@theme {
+  --color-primary: #1a4f44;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
