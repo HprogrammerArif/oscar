@@ -16,7 +16,11 @@ export const BaseTemplate = (props: {
 }) => (
   <div className="flex min-h-screen flex-col bg-white text-gray-900 antialiased">
     {/* scrollaable top nav */}
-    <header className="">top nav</header>
+    <header className="w-full bg-[#7A9E7E]">
+      <p className="py-2 text-center text-[12.5px] font-semibold tracking-widest text-white uppercase">
+        Free shipping from €45 · 45-day satisfaction guarantee
+      </p>
+    </header>
 
     {/* ── Sticky Navbar ── */}
     <header className="sticky top-0 z-50 border-b border-gray-100 bg-[#FFFFFF] backdrop-blur-md">
