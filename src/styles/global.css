@@ -7,6 +7,16 @@
   --color-secondary: #7a9e7e;
   --color-bg-primary: #f4f1ea;
   --color-bg-secondary: #fafafa;
+  --animate-marquee: marquee 28s linear infinite;
+}
+
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
 }
 
 @layer base {

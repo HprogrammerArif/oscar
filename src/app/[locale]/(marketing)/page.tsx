@@ -31,11 +31,9 @@ export default async function IndexPage(props: IndexPageProps) {
           alt="Woman with golden retriever and Oscar & Henry supplement jars"
           fill
           priority
-          className="scale-down object-cover object-center"
+          className="object-cover object-center"
+          sizes="100vw"
         />
-
-        {/* Left-side gradient overlay so text stays readable */}
-        {/* <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/95 via-bg-primary/75 to-transparent" /> */}
 
         {/* Content — left-aligned, vertically centred */}
         <div className="relative mx-auto flex min-h-[85vh] max-w-7xl items-center px-6 py-16 sm:px-10 lg:px-16">
@@ -84,6 +82,27 @@ export default async function IndexPage(props: IndexPageProps) {
           </div>
         </div>
       </section>
+
+      {/* ── Trust bar ── */}
+      <div className="relative h-20 w-full overflow-hidden border-y-4 border-white bg-primary">
+        {/* Skewed secondary band sitting on top of the primary */}
+        <div className="absolute inset-0 scale-110 -skew-y-[1.2deg] border-y-4 border-white bg-secondary" />
+
+        {/* Marquee ticker — text scrolls right → left seamlessly */}
+        <div className="relative flex h-full items-center overflow-hidden">
+          {/* Two identical spans so the loop is seamless (animate to -50%) */}
+          <div className="flex shrink-0 animate-marquee whitespace-nowrap">
+            <span className="px-10 text-xl font-semibold tracking-[0.22em] text-white uppercase">
+              100% Biological · 45-Day Guarantee · Free shipping from €45 · Trusted by 500+ dog
+              owners ·
+            </span>
+            <span className="px-10 text-xl font-semibold tracking-[0.22em] text-white uppercase">
+              100% Biological · 45-Day Guarantee · Free shipping from €45 · Trusted by 500+ dog
+              owners ·
+            </span>
+          </div>
+        </div>
+      </div>
     </>
   );
 }
