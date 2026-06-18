@@ -4,6 +4,9 @@
 
 @theme {
   --color-primary: #1a4f44;
+  --color-secondary: #7a9e7e;
+  --color-bg-primary: #f4f1ea;
+  --color-bg-secondary: #fafafa;
 }
 
 @layer base {

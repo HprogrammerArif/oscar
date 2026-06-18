@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { getTranslations, setRequestLocale } from 'next-intl/server';
+import Image from 'next/image';
 import { Link } from '@/libs/I18nNavigation';
 
 type IndexPageProps = {
@@ -19,182 +20,67 @@ export async function generateMetadata(props: IndexPageProps): Promise<Metadata>
 export default async function IndexPage(props: IndexPageProps) {
   const { locale } = await props.params;
   setRequestLocale(locale);
-  const t = await getTranslations({ locale, namespace: 'Index' });
-
-  const features = [
-    {
-      icon: '🖥️',
-      title: t('feature_1_title'),
-      description: t('feature_1_description'),
-      badge: 'Mode 1',
-      accent: 'bg-violet-50 border-violet-100',
-      badgeColor: 'bg-violet-100 text-violet-700',
-      iconBg: 'bg-violet-100',
-    },
-    {
-      icon: '🔌',
-      title: t('feature_2_title'),
-      description: t('feature_2_description'),
-      badge: 'Mode 2',
-      accent: 'bg-sky-50 border-sky-100',
-      badgeColor: 'bg-sky-100 text-sky-700',
-      iconBg: 'bg-sky-100',
-    },
-    {
-      icon: '⚡',
-      title: t('feature_3_title'),
-      description: t('feature_3_description'),
-      badge: 'Mode 3',
-      accent: 'bg-emerald-50 border-emerald-100',
-      badgeColor: 'bg-emerald-100 text-emerald-700',
-      iconBg: 'bg-emerald-100',
-    },
-  ] as const;
 
   return (
     <>
-      {/* ── Hero ── */}
-      <section className="relative overflow-hidden bg-white">
-        {/* Subtle background grid */}
-        <div
-          className="pointer-events-none absolute inset-0 opacity-[0.03]"
-          style={{
-            backgroundImage:
-              'linear-gradient(#111 1px, transparent 1px), linear-gradient(to right, #111 1px, transparent 1px)',
-            backgroundSize: '48px 48px',
-          }}
+      {/* ── Hero section ── */}
+      <section className="relative min-h-[85vh] w-full overflow-hidden bg-bg-primary">
+        {/* Full-bleed background image */}
+        <Image
+          src="/assets/images/homeImage/heroImg.png"
+          alt="Woman with golden retriever and Oscar & Henry supplement jars"
+          fill
+          priority
+          className="scale-down object-cover object-center"
         />
 
-        {/* Gradient glow */}
-        <div className="pointer-events-none absolute inset-x-0 -top-40 -z-10 flex justify-center">
-          <div className="h-96 w-[600px] rounded-full bg-gradient-to-r from-violet-200 via-sky-200 to-emerald-200 opacity-30 blur-3xl" />
-        </div>
+        {/* Left-side gradient overlay so text stays readable */}
+        {/* <div className="absolute inset-0 bg-gradient-to-r from-bg-primary/95 via-bg-primary/75 to-transparent" /> */}
 
-        <div className="relative mx-auto max-w-7xl px-4 pt-24 pb-20 text-center sm:px-6 sm:pt-32 sm:pb-28 lg:px-8">
-          {/* Badge */}
-          <span className="mb-6 inline-flex items-center gap-2 rounded-full border border-gray-200 bg-white px-4 py-1.5 text-sm font-medium text-gray-600 shadow-sm">
-            <span className="size-2 rounded-full bg-emerald-400" />
-            Next.js 16 · TypeScript · Tailwind v4
-          </span>
-
-          {/* Headline */}
-          <h1 className="mx-auto max-w-3xl text-5xl font-bold tracking-tight text-gray-900 sm:text-6xl lg:text-7xl">
-            {t('hero_title')}{' '}
-            <span className="bg-gradient-to-r from-violet-600 to-sky-500 bg-clip-text text-transparent">
-              {t('hero_title_highlight')}
-            </span>
-          </h1>
-
-          {/* Sub-description */}
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-8 text-gray-500">
-            {t('hero_description')}
-          </p>
-
-          {/* CTAs */}
-          <div className="mt-10 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="/sign-up/"
-              className="rounded-xl bg-gray-900 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-all hover:bg-gray-700 hover:shadow-md"
-            >
-              {t('hero_cta_primary')} →
-            </Link>
-            <Link
-              href="/sign-in/"
-              className="rounded-xl border border-gray-200 bg-white px-7 py-3.5 text-sm font-semibold text-gray-700 shadow-sm transition-all hover:border-gray-300 hover:bg-gray-50"
-            >
-              {t('hero_cta_secondary')}
-            </Link>
-          </div>
-
-          {/* Tech pills */}
-          <div className="mt-12 flex flex-wrap items-center justify-center gap-2">
-            {[
-              'Drizzle ORM',
-              'next-intl',
-              'Zod',
-              'Vitest',
-              'Playwright',
-              'Sentry',
-              'Storybook',
-              'Lefthook',
-            ].map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-gray-100 bg-gray-50 px-3 py-1 text-xs font-medium text-gray-500"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Features / Modes ── */}
-      <section className="bg-gray-50 py-20 sm:py-28">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          {/* Section header */}
-          <div className="mb-14 text-center">
-            <h2 className="text-3xl font-bold tracking-tight text-gray-900 sm:text-4xl">
-              {t('features_title')}
-            </h2>
-            <p className="mx-auto mt-4 max-w-xl text-base text-gray-500">
-              {t('features_subtitle')}
+        {/* Content — left-aligned, vertically centred */}
+        <div className="relative mx-auto flex min-h-[85vh] max-w-7xl items-center px-6 py-16 sm:px-10 lg:px-16">
+          <div className="max-w-2xl">
+            {/* Eyebrow */}
+            <p className="mb-4 flex items-center gap-2 text-[11px] font-semibold tracking-[0.18em] text-black/80 uppercase">
+              <span className="inline-block h-px w-6 bg-primary" />
+              Oscar &amp; Henry · Canine Wellness
             </p>
-          </div>
 
-          {/* Feature cards */}
-          <div className="grid gap-6 sm:grid-cols-3">
-            {features.map((feature) => (
-              <div
-                key={feature.badge}
-                className={`rounded-2xl border p-8 transition-shadow hover:shadow-md ${feature.accent}`}
+            {/* Headline */}
+            <h1 className="font-serif text-[2.6rem] leading-[1.1] font-bold tracking-tight text-primary sm:text-[3rem]">
+              Complete daily support
+              <br />
+              for your dog —
+              <br />
+              <span className="text-secondary">without the hassle</span>
+            </h1>
+
+            {/* Body */}
+            <p className="mt-5 text-[14px] leading-[1.7] text-black/80">
+              That&apos;s the weight of it. And that&apos;s why we built Oscar &amp; Henry — premium
+              daily supplements so you can be the best version of his whole world, every single day.
+            </p>
+
+            {/* CTAs */}
+            <div className="mt-8 flex flex-wrap items-center gap-6">
+              <Link
+                href="/sign-up/"
+                id="hero-cta-primary"
+                className="flex items-center gap-2 rounded-full bg-secondary px-6 py-3 text-[14px] font-semibold tracking-[0.15em] text-white uppercase transition-all hover:bg-primary hover:shadow-lg"
               >
-                {/* Mode badge */}
-                <span
-                  className={`mb-4 inline-block rounded-full px-2.5 py-0.5 text-xs font-semibold ${feature.badgeColor}`}
-                >
-                  {feature.badge}
+                Discover our supplements
+                <span className="flex size-12 items-center justify-center rounded-full bg-white text-lg text-secondary">
+                  →
                 </span>
-
-                {/* Icon */}
-                <div
-                  className={`mb-4 flex size-12 items-center justify-center rounded-xl text-2xl ${feature.iconBg}`}
-                >
-                  {feature.icon}
-                </div>
-
-                <h3 className="mb-2 text-lg font-bold text-gray-900">{feature.title}</h3>
-                <p className="text-sm leading-6 text-gray-500">{feature.description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Bottom CTA strip ── */}
-      <section className="border-t border-gray-100 bg-white py-16">
-        <div className="mx-auto max-w-2xl px-4 text-center sm:px-6 lg:px-8">
-          <h2 className="text-2xl font-bold text-gray-900 sm:text-3xl">Ready to build?</h2>
-          <p className="mt-3 text-base text-gray-500">
-            Open{' '}
-            <code className="rounded bg-gray-100 px-1.5 py-0.5 font-mono text-sm text-gray-700">
-              AppConfig.ts
-            </code>{' '}
-            to rename the app, then delete what you don't need.
-          </p>
-          <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
-            <Link
-              href="/sign-up/"
-              className="rounded-xl bg-gray-900 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-gray-700"
-            >
-              Create an account
-            </Link>
-            <Link
-              href="/sign-in/"
-              className="text-sm font-medium text-gray-500 hover:text-gray-900"
-            >
-              Already have one? Sign in →
-            </Link>
+              </Link>
+              <Link
+                href="/about/"
+                id="hero-cta-secondary"
+                className="text-[14px] font-bold tracking-[0.15em] text-white uppercase transition-colors hover:text-white/80"
+              >
+                Learn our story
+              </Link>
+            </div>
           </div>
         </div>
       </section>
